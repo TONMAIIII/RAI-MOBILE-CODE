@@ -1,0 +1,57 @@
+#define PWM1 5
+#define INA1 2
+#define INB1 3
+#define PWM2 6
+#define INA2 4
+#define INB2 7
+
+#define MAX_PATH 100
+#define numSensors 5
+#define numSamplesPerSensor 4
+
+int pins[numSensors] = { A4, A3, A2, A1, A0 };
+int Max[numSensors] = { 700, 700, 700, 700, 700 };
+int Min[numSensors] = { 300, 300, 300, 300, 300 };
+long F[numSensors];
+
+int Background = 0, last_value = 0;
+int Error, Last_Error, Integral, LeftMotor, RightMotor, PowerMotor, Position;
+int BaseSpeed;
+float Kp, Kd;
+
+char path[MAX_PATH], shortPATH[MAX_PATH];
+int pathLength = 0, shortPathLength = 0;
+
+bool w(int pin) { if (analogRead(pins[pin]) > 500) return true; return false; }
+bool b(int pin) { if (analogRead(pins[pin]) < 500) return true; return false; }
+
+void initt() {
+  Serial.begin(9600);
+  pinMode(PWM1, OUTPUT);
+  pinMode(INA1, OUTPUT);
+  pinMode(INB1, OUTPUT);
+  pinMode(PWM2, OUTPUT);
+  pinMode(INA2, OUTPUT);
+  pinMode(INB2, OUTPUT);
+}
+
+void setup() {
+  initt();
+
+  // viewSerial();
+  // viewReadLineSerial();
+
+  BaseSpeed = 35; Kp = 0.015; Kd = 0.25;
+
+  delay(3000);
+
+  scanMaze();
+
+  delay(5000);
+
+  runMazePATH();
+}
+
+void loop() {
+  move(0, 0, 0);
+}
