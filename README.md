@@ -1,5 +1,12 @@
 # MazeRobot — Arduino PID & LSRB Maze-Solving Robot
 
+<p align="center">   
+  <img src="https://img.shields.io/badge/RAI-2027-blue?style=for-the-badge" />   
+  <img src="https://img.shields.io/badge/Arduino-00979D?style=for-the-badge&logo=arduino&logoColor=white"/>   
+  <img src="https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" />   
+  <img src="https://img.shields.io/badge/Robotics-Engineering-orange?style=for-the-badge" /> 
+</p>
+
 An Arduino-based line-following and maze-solving robot using a 5-channel analog IR sensor array, PD line-following control, and the **LSRB (Left-Straight-Right-Back)** shortest-path algorithm.
 
 ## Features
