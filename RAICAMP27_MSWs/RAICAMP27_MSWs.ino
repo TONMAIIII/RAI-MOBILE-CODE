@@ -24,8 +24,8 @@ float Kp, Kd;
 char path[MAX_PATH], shortPATH[MAX_PATH];
 int pathLength = 0, shortPathLength = 0;
 
-bool w(int pin) { if (analogRead(pins[pin]) > (Max[pin] + Min[pin])/2) return true; return false; }
-bool b(int pin) { if (analogRead(pins[pin]) < (Max[pin] + Min[pin])/2) return true; return false; }
+bool w(int pin) { if (analogRead(pins[pin]) > 400 return true; return false; } //330 , 360 , 400 ,450
+bool b(int pin) { if (analogRead(pins[pin]) < 400 return true; return false; } //330 , 360 ,400 ,450
 
 
 void initt() {
@@ -45,13 +45,13 @@ void setup() {
   // viewSerial();
   // viewReadLineSerial();
 
-  BaseSpeed = 35; Kp = 0.015; Kd = 0.25;
-  while(digitalRead(SW) == 0);
-  delay(300);
+  BaseSpeed = 100; Kp = 0.1; Kd = 0.35;
+  while(digitalRead(SW) == 0)  delay(300);
+
 
   scanMaze();
 
-  delay(5000);
+  while(digitalRead(SW) == 0)  delay(300);
 
   runMazePATH();
 }
