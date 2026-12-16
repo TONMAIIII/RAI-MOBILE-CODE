@@ -10,7 +10,7 @@
 #define numSamplesPerSensor 4
 
 int pins[numSensors] = { A0,A1,A2,A3,A4};
-int Max[numSensors] = { 700, 700, 700, 700, 700 };
+int Max[numSensors] = { 600, 600, 600, 600, 600 };
 int Min[numSensors] = { 300, 300, 300, 300, 300 };
 long F[numSensors];
 
