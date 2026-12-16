@@ -9,6 +9,8 @@
 #define numSensors 5
 #define numSamplesPerSensor 4
 
+#define SW 11
+
 int pins[numSensors] = { A0,A1,A2,A3,A4};
 int Max[numSensors] = { 600, 600, 600, 600, 600 };
 int Min[numSensors] = { 300, 300, 300, 300, 300 };
