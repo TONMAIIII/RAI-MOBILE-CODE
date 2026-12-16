@@ -35,6 +35,7 @@ void initt() {
   pinMode(PWM2, OUTPUT);
   pinMode(INA2, OUTPUT);
   pinMode(INB2, OUTPUT);
+  pinMode(SW,INPUT);
 }
 
 void setup() {
