@@ -9,7 +9,7 @@
 #define numSensors 5
 #define numSamplesPerSensor 4
 
-int pins[numSensors] = { A4, A3, A2, A1, A0 };
+int pins[numSensors] = { A0,A1,A2,A3,A4};
 int Max[numSensors] = { 700, 700, 700, 700, 700 };
 int Min[numSensors] = { 300, 300, 300, 300, 300 };
 long F[numSensors];
@@ -22,8 +22,8 @@ float Kp, Kd;
 char path[MAX_PATH], shortPATH[MAX_PATH];
 int pathLength = 0, shortPathLength = 0;
 
-bool w(int pin) { if (analogRead(pins[pin]) > 500) return true; return false; }
-bool b(int pin) { if (analogRead(pins[pin]) < 500) return true; return false; }
+bool w(int pin) { if (analogRead(pins[pin]) > (Max[pin) + Min[pin])/2) return true; return false; }
+bool b(int pin) { if (analogRead(pins[pin]) < (Max[pin) + Min[pin])/2) return true; return false; }
 
 void initt() {
   Serial.begin(9600);
