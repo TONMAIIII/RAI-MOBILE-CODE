@@ -1,34 +1,35 @@
 void FF(long time) {
-  move(35, 35, time);
+  move(BaseSpeed, BaseSpeed, time);
 }
 
 void LL(long time) {
   FF(time);
-  move(-40, 30, 50);
+  move(-BaseSpeed, BaseSpeed, 200);
   Read(F);
   while (F[0] < 100) {
-    move(-40, 30, 0); Read(F);
+    move(-BaseSpeed, BaseSpeed, 0); Read(F);
   }
-  pidTime(BaseSpeed, Kp, Kd, 200);
+  pidTime(BaseSpeed, Kp, Kd, 300);
 }
 
 void RR(long time) {
   FF(time);
-  move(30, -40, 50);
+  move(BaseSpeed, -BaseSpeed, 200);
   Read(F);
   while (F[4] < 100) {
-    move(30, -40, 0); Read(F);
+    move(BaseSpeed, -BaseSpeed, 0); Read(F);
   }
-  pidTime(BaseSpeed, Kp, Kd, 200);
+  pidTime(BaseSpeed, Kp, Kd, 300);
 }
 
 void Uturn() {
-  move(-40, 30, 50);
+  FF(800);
+  move(-BaseSpeed, BaseSpeed, 600);
   Read(F);
   while (F[0] < 100) {
-    move(-40, 30, 0); Read(F);
+    move(-BaseSpeed, BaseSpeed, 0); Read(F);
   }
-  pidTime(BaseSpeed, Kp, Kd, 200);
+  pidTime(BaseSpeed, Kp, Kd, 300);
 }
 
 void motor(int powL, int powR) {
@@ -78,10 +79,10 @@ void pid(int BaseSpeed, float Kp, float Kd) {
   Last_Error = Error;
   LeftMotor = BaseSpeed + PowerMotor;
   RightMotor = BaseSpeed - PowerMotor;
-  if (LeftMotor > BaseSpeed + (BaseSpeed * 0.88)) LeftMotor = BaseSpeed + (BaseSpeed * 0.88);
-  if (LeftMotor <= 0) LeftMotor = -15;
-  if (RightMotor > BaseSpeed + (BaseSpeed * 0.88)) RightMotor = BaseSpeed + (BaseSpeed * 0.88);
-  if (RightMotor <= 0) RightMotor = -15;
+  
+  LeftMotor = constrain(LeftMotor, -100, 100);
+  RightMotor = constrain(RightMotor, -100, 100);
+  
   move(LeftMotor, RightMotor, 0);
 }
 
