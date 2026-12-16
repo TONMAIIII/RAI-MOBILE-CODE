@@ -46,8 +46,8 @@ void setup() {
   // viewReadLineSerial();
 
   BaseSpeed = 35; Kp = 0.015; Kd = 0.25;
-
-  delay(3000);
+  while(digitalRead(SW) == 0);
+  delay(300);
 
   scanMaze();
 
