@@ -24,8 +24,9 @@ float Kp, Kd;
 char path[MAX_PATH], shortPATH[MAX_PATH];
 int pathLength = 0, shortPathLength = 0;
 
-bool w(int pin) { if (analogRead(pins[pin]) > (Max[pin) + Min[pin])/2) return true; return false; }
-bool b(int pin) { if (analogRead(pins[pin]) < (Max[pin) + Min[pin])/2) return true; return false; }
+bool w(int pin) { if (analogRead(pins[pin]) > (Max[pin] + Min[pin])/2) return true; return false; }
+bool b(int pin) { if (analogRead(pins[pin]) < (Max[pin] + Min[pin])/2) return true; return false; }
+
 
 void initt() {
   Serial.begin(9600);
